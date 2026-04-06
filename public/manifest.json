@@ -1,0 +1,20 @@
+{
+  "name": "GrowthPath",
+  "short_name": "GrowthPath",
+  "description": "Small steps. Real growth. No judgment. A free personal growth tracker.",
+  "start_url": "/growth/",
+  "display": "standalone",
+  "background_color": "#FAF9F7",
+  "theme_color": "#1a1a2e",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "favicon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ],
+  "categories": ["productivity", "lifestyle", "health"],
+  "lang": "en"
+}
