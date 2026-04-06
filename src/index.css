@@ -1,0 +1,103 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --color-bg: #FAF9F7;
+    --color-surface: #FFFFFF;
+    --color-text: #1a1a2e;
+    --color-text-muted: #6b7280;
+    --color-border: #e5e7eb;
+  }
+
+  .dark {
+    --color-bg: #1a1a2e;
+    --color-surface: #22223b;
+    --color-text: #f0ede8;
+    --color-text-muted: #9ca3af;
+    --color-border: #374151;
+  }
+
+  html {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    background-color: var(--color-bg);
+    color: var(--color-text);
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    min-height: 100vh;
+    background-color: var(--color-bg);
+    transition: background-color 0.2s ease;
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  /* Custom scrollbar */
+  ::-webkit-scrollbar {
+    width: 6px;
+  }
+  ::-webkit-scrollbar-track {
+    background: transparent;
+  }
+  ::-webkit-scrollbar-thumb {
+    background: #d1d5db;
+    border-radius: 3px;
+  }
+  .dark ::-webkit-scrollbar-thumb {
+    background: #4b5563;
+  }
+}
+
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center justify-center px-6 py-3 rounded-xl font-medium text-white bg-warm-900 hover:bg-opacity-90 dark:bg-warm-100 dark:text-warm-900 transition-all duration-200 active:scale-95;
+  }
+
+  .btn-secondary {
+    @apply inline-flex items-center justify-center px-4 py-2 rounded-lg font-medium text-warm-900 dark:text-warm-100 border border-warm-200 dark:border-warm-900/30 hover:bg-warm-100 dark:hover:bg-warm-900/20 transition-all duration-200 active:scale-95 text-sm;
+  }
+
+  .card {
+    @apply bg-white dark:bg-[#22223b] rounded-2xl border border-gray-100 dark:border-gray-700/50 shadow-sm;
+  }
+
+  .input {
+    @apply w-full px-4 py-3 rounded-xl border border-gray-200 dark:border-gray-600 bg-white dark:bg-[#2d2d44] text-warm-900 dark:text-warm-100 placeholder-gray-400 dark:placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-warm-900/20 dark:focus:ring-warm-100/20 transition-all duration-200 text-sm;
+  }
+
+  .page-container {
+    @apply max-w-2xl mx-auto px-4 py-6 animate-fade-in;
+  }
+
+  .section-title {
+    @apply font-display text-2xl font-semibold text-warm-900 dark:text-warm-100 mb-1;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2.5 py-0.5 rounded-full text-xs font-medium;
+  }
+}
+
+@layer utilities {
+  .font-display {
+    font-family: 'Fraunces', Georgia, serif;
+  }
+
+  .font-mono {
+    font-family: 'JetBrains Mono', Consolas, monospace;
+  }
+
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  /* Heatmap cell base */
+  .heatmap-cell {
+    @apply w-3 h-3 rounded-sm transition-all duration-200;
+  }
+}

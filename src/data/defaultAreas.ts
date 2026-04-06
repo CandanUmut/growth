@@ -1,0 +1,112 @@
+import type { GrowthArea } from '../types';
+import {
+  reachTasks,
+  communityTasks,
+  writingTasks,
+  focusTasks,
+  careerTasks,
+  innerTasks,
+} from './tasks';
+
+export const defaultAreas: GrowthArea[] = [
+  {
+    id: 'reach',
+    name: 'Distribution & Reach',
+    icon: '📡',
+    description: 'Get your work in front of the people who need it',
+    color: 'reach',
+    enabled: true,
+    tasks: reachTasks,
+  },
+  {
+    id: 'community',
+    name: 'Community & Network',
+    icon: '🤝',
+    description: 'Build real connections, give before you ask',
+    color: 'community',
+    enabled: true,
+    tasks: communityTasks,
+  },
+  {
+    id: 'writing',
+    name: 'Communication & Writing',
+    icon: '🔍',
+    description: 'Write so both humans and search engines find you',
+    color: 'writing',
+    enabled: true,
+    tasks: writingTasks,
+  },
+  {
+    id: 'focus',
+    name: 'Strategic Focus',
+    icon: '🎯',
+    description: 'Pick one thing and go deep this month',
+    color: 'focus',
+    enabled: true,
+    tasks: focusTasks,
+  },
+  {
+    id: 'career',
+    name: 'Career & Craft',
+    icon: '🏗️',
+    description: 'Level up your technical skills and professional growth',
+    color: 'career',
+    enabled: true,
+    tasks: careerTasks,
+  },
+  {
+    id: 'inner',
+    name: 'Inner Growth',
+    icon: '🌙',
+    description: 'Spiritual practice, reflection, gratitude, and presence',
+    color: 'inner',
+    enabled: false,
+    isOptional: true,
+    tasks: innerTasks,
+  },
+];
+
+export const areaColors: Record<string, { bg: string; text: string; border: string; badge: string; dark: { bg: string; text: string; border: string } }> = {
+  reach: {
+    bg: 'bg-red-50',
+    text: 'text-red-700',
+    border: 'border-red-200',
+    badge: 'bg-red-100 text-red-700',
+    dark: { bg: 'dark:bg-red-950/30', text: 'dark:text-red-300', border: 'dark:border-red-800/50' },
+  },
+  community: {
+    bg: 'bg-teal-50',
+    text: 'text-teal-700',
+    border: 'border-teal-200',
+    badge: 'bg-teal-100 text-teal-700',
+    dark: { bg: 'dark:bg-teal-950/30', text: 'dark:text-teal-300', border: 'dark:border-teal-800/50' },
+  },
+  writing: {
+    bg: 'bg-violet-50',
+    text: 'text-violet-700',
+    border: 'border-violet-200',
+    badge: 'bg-violet-100 text-violet-700',
+    dark: { bg: 'dark:bg-violet-950/30', text: 'dark:text-violet-300', border: 'dark:border-violet-800/50' },
+  },
+  focus: {
+    bg: 'bg-amber-50',
+    text: 'text-amber-700',
+    border: 'border-amber-200',
+    badge: 'bg-amber-100 text-amber-700',
+    dark: { bg: 'dark:bg-amber-950/30', text: 'dark:text-amber-300', border: 'dark:border-amber-800/50' },
+  },
+  career: {
+    bg: 'bg-blue-50',
+    text: 'text-blue-700',
+    border: 'border-blue-200',
+    badge: 'bg-blue-100 text-blue-700',
+    dark: { bg: 'dark:bg-blue-950/30', text: 'dark:text-blue-300', border: 'dark:border-blue-800/50' },
+  },
+  inner: {
+    bg: 'bg-yellow-50',
+    text: 'text-yellow-700',
+    border: 'border-yellow-200',
+    badge: 'bg-yellow-100 text-yellow-700',
+    dark: { bg: 'dark:bg-yellow-950/30', text: 'dark:text-yellow-300', border: 'dark:border-yellow-800/50' },
+  },
+};
