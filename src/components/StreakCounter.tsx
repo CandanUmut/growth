@@ -1,5 +1,6 @@
 import { useApp } from '../App';
 import { useStreak } from '../hooks/useStreak';
+import { plural } from '../utils/plural';
 
 export default function StreakCounter() {
   const { data } = useApp();
@@ -24,7 +25,7 @@ export default function StreakCounter() {
             {streak}
           </p>
           <p className="text-xs text-gray-400 dark:text-gray-500 font-medium">
-            {streak === 1 ? 'day' : 'days'}
+            {plural(streak, 'day')}
           </p>
         </div>
       </div>

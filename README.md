@@ -1,8 +1,27 @@
 # 🌱 GrowthPath
 
-**Small steps. Real growth. No judgment.**
+A free daily growth tracker for builders, engineers and makers: one small task a day in each of five areas (reach, community, writing, focus, craft), plus a journal, a streak and a monthly heatmap.
 
-A free, open-source personal growth tracker for builders, engineers, and creators who ship but want to grow in every direction — career, reach, craft, and soul.
+### [Open the app →](https://candanumut.github.io/growth/)
+
+Works on your phone; add it to your home screen and it works offline.
+
+<p>
+  <img src="docs/screenshots/landing.png" alt="Landing page: Small steps. Real growth. No judgment." width="260" />
+  <img src="docs/screenshots/today.png" alt="Today: one small task per growth area, with a streak" width="260" />
+  <img src="docs/screenshots/progress.png" alt="Progress: weekly totals by area and a monthly heatmap" width="260" />
+</p>
+
+## What you get
+
+- **One small task per area, every day**, across 5 areas you can rename or switch off (plus an optional Inner Growth area). Do one or all five; both count.
+- **A forgiving streak**: one task keeps it alive, and missing a day gets a "welcome back", not a guilt trip.
+- **A daily journal** with gentle prompts, and a monthly reflection.
+- **Weekly and monthly progress** with a heatmap of the days you showed up.
+- **A curated reading list** for each area.
+- **Share and back up**: copy a text summary, or export and import all your data as JSON.
+
+**Private by design**: no account, no server, no analytics, no cookies. Everything you enter stays in your browser's localStorage and only leaves it when you copy or export it yourself. The page loads its fonts from Google Fonts; links in the reading list open other websites when you tap them.
 
 ## Why this exists
 
@@ -12,34 +31,15 @@ You ship projects but nobody finds them. You want to grow your career but don't 
 
 GrowthPath gives you one small task per growth area every day. Complete one, complete all five — both count. Miss a day, come back the next. No shame. No guilt. Just forward.
 
-## Features
+## Run it yourself
 
-- 📋 **Daily micro-tasks** across 5 customizable growth areas
-- 🔥 **Streak tracking** — complete just 1 task to keep your streak alive
-- 📝 **Daily journaling** with gentle reflection prompts
-- 📊 **Weekly and monthly progress reviews** with a warm activity heatmap
-- 📚 **Curated reading list** for each growth area — no fluff
-- 📤 **Shareable progress summaries** — copy as text or export as JSON
-- 💾 **Export/import your data** (JSON backup — your data is yours)
-- 🌙 **Optional Inner Growth area** — spiritual practice, reflection, gratitude
-- 🎨 **Light and dark themes** (follows system or manual override)
-- 📱 **Mobile-first**, works offline, installable as a PWA
-- 🔒 **100% private** — all data stays in your browser, always
-
-## Privacy
-
-GrowthPath stores everything in your browser's localStorage. There are no accounts, no servers, no analytics, no cookies, no tracking. Your data is yours. Period.
-
-## Getting started
-
-**Visit the live app:** https://candanumut.github.io/growth/
-
-**Or run locally:**
 ```bash
-git clone https://github.com/candanumut/growth.git
+git clone https://github.com/CandanUmut/growth.git
 cd growth
 npm install
-npm run dev
+npm run dev      # local dev server
+npm run build    # type-check + production build into dist/ (includes the offline service worker)
+npm run preview  # serve the build locally
 ```
 
 ## Growth areas
@@ -68,6 +68,7 @@ Plus an optional sixth:
 - **Tailwind CSS** for styling
 - **React Router** (HashRouter for GitHub Pages)
 - **localStorage** for persistence — zero backend, zero tracking
+- **Service worker** (`src/sw.template.js`, built by a small plugin in `vite.config.ts`) so the app opens offline
 - **GitHub Actions** for automated deployment
 
 ## Deployment
@@ -75,7 +76,7 @@ Plus an optional sixth:
 This app is deployed to GitHub Pages automatically on every push to `main` via GitHub Actions. To deploy your own fork:
 
 1. Fork this repository
-2. Update `base` in `vite.config.ts` to match your repo name
+2. Update `base` in `vite.config.ts` to match your repo name, and the `/growth/` paths and live URLs in `index.html`, `public/manifest.json`, `public/robots.txt` and `public/sitemap.xml`
 3. Enable GitHub Pages in your repo settings (Source: GitHub Actions)
 4. Push to `main` — the workflow handles the rest
 

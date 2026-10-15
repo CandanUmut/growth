@@ -4,6 +4,7 @@ import { useStreak } from '../hooks/useStreak';
 import { generateShareText, copyToClipboard, exportData, importData } from '../utils/share';
 import { toDateString, formatMonth, getCurrentMonth } from '../utils/dates';
 import { getMonthStats } from '../utils/stats';
+import { plural } from '../utils/plural';
 
 export default function Share() {
   const { data, importAppData } = useApp();
@@ -81,7 +82,7 @@ export default function Share() {
           </div>
           <div className="text-center p-3 rounded-xl bg-white/10">
             <p className="font-mono text-2xl font-bold">{monthStats.activeDays}</p>
-            <p className="text-xs opacity-60 mt-0.5">active days</p>
+            <p className="text-xs opacity-60 mt-0.5">{plural(monthStats.activeDays, 'active day')}</p>
           </div>
         </div>
 

@@ -1,5 +1,6 @@
 import type { AppData } from '../types';
 import { getMonthDates, getDayIndex, formatDateShort, toDateString } from '../utils/dates';
+import { countOf } from '../utils/plural';
 
 interface HeatmapProps {
   data: AppData;
@@ -67,7 +68,9 @@ export default function Heatmap({ data, month }: HeatmapProps) {
               return (
                 <div
                   key={date}
-                  title={`${formatDateShort(date)}: ${count} task${count !== 1 ? 's' : ''} completed`}
+                  title={`${formatDateShort(date)}: ${countOf(count, 'task')} completed`}
+                  aria-label={`${formatDateShort(date)}: ${countOf(count, 'task')} completed`}
+                  role="img"
                   className={`heatmap-cell ${
                     isFuture
                       ? 'bg-gray-50 dark:bg-gray-900/30 opacity-40'

@@ -5,6 +5,7 @@ import TaskCard from './TaskCard';
 import QuoteBar from './QuoteBar';
 import StreakCounter from './StreakCounter';
 import Journal from './Journal';
+import { plural } from '../utils/plural';
 
 const welcomeBackMessages = [
   "Welcome back. Streaks reset, but growth doesn't. Let's go.",
@@ -38,8 +39,8 @@ export default function Dashboard() {
   return (
     <div className="page-container space-y-6">
       {/* Header */}
-      <div className="flex items-start justify-between">
-        <div>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between">
+        <div className="min-w-0">
           <p className="text-xs font-mono text-gray-400 dark:text-gray-500 uppercase tracking-wider mb-1">
             {formatDateLong(today)}
           </p>
@@ -72,7 +73,7 @@ export default function Dashboard() {
         <div>
           <div className="flex justify-between text-xs text-gray-400 dark:text-gray-500 mb-1.5">
             <span>Today's progress</span>
-            <span>{completedCount}/{totalAreas} areas</span>
+            <span>{completedCount}/{totalAreas} {plural(totalAreas, 'area')}</span>
           </div>
           <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">
             <div

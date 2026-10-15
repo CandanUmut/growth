@@ -14,6 +14,7 @@ import {
 } from '../utils/dates';
 import { getMonthStats, getWeekStats, getCurrentWeekStart } from '../utils/stats';
 import { areaColors } from '../data/defaultAreas';
+import { plural, countOf } from '../utils/plural';
 
 const MONTHLY_REFLECTION_PROMPTS = [
   "What did I actually ship or share this month?",
@@ -62,14 +63,14 @@ export default function Progress() {
           <p className="font-mono text-3xl font-bold text-warm-900 dark:text-warm-100">
             {streak > 0 ? '🔥' : '✨'} {streak}
           </p>
-          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{streak === 1 ? 'day' : 'days'}</p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{plural(streak, 'day')}</p>
         </div>
         <div className="card p-4 text-center">
           <p className="text-xs text-gray-400 dark:text-gray-500 mb-1">This week</p>
           <p className="font-mono text-3xl font-bold text-warm-900 dark:text-warm-100">
             {weekStats.totalCompleted}
           </p>
-          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">tasks done</p>
+          <p className="text-xs text-gray-400 dark:text-gray-500 mt-1">{plural(weekStats.totalCompleted, 'task')} done</p>
         </div>
       </div>
 
@@ -141,11 +142,11 @@ export default function Progress() {
         <div className="mt-4 flex flex-wrap gap-3 text-xs text-gray-500 dark:text-gray-400">
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 bg-amber-300 rounded-sm inline-block" />
-            {monthStats.activeDays} active days
+            {countOf(monthStats.activeDays, 'active day')}
           </span>
           <span className="flex items-center gap-1">
             <span className="w-2 h-2 bg-blue-300 rounded-sm inline-block" />
-            {monthStats.totalCompleted} tasks completed
+            {countOf(monthStats.totalCompleted, 'task')} completed
           </span>
         </div>
       </div>
@@ -170,7 +171,7 @@ export default function Progress() {
                       <span>{area.name}</span>
                     </span>
                     <span className="font-mono text-sm font-medium text-gray-500 dark:text-gray-400">
-                      {count} tasks
+                      {countOf(count, 'task')}
                     </span>
                   </div>
                   <div className="h-2 bg-gray-100 dark:bg-gray-800 rounded-full overflow-hidden">

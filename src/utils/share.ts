@@ -1,6 +1,7 @@
 import type { AppData } from '../types';
 import { toDateString, formatMonth, getCurrentMonth } from './dates';
 import { getMonthStats, getCurrentWeekStart, getWeekStats } from './stats';
+import { countOf } from './plural';
 
 export function generateShareText(data: AppData, streak: number): string {
   const today = toDateString(new Date());
@@ -14,14 +15,14 @@ export function generateShareText(data: AppData, streak: number): string {
   const lines = [
     `🌱 GrowthPath — ${today}`,
     ``,
-    `🔥 Current streak: ${streak} day${streak !== 1 ? 's' : ''}`,
-    `📅 This week: ${weekStats.totalCompleted} tasks completed (${weekStats.activeDays}/7 days active)`,
-    `📊 This month: ${monthStats.totalCompleted} tasks across ${monthStats.activeDays} active days`,
+    `🔥 Current streak: ${countOf(streak, 'day')}`,
+    `📅 This week: ${countOf(weekStats.totalCompleted, 'task')} completed (${weekStats.activeDays}/7 days active)`,
+    `📊 This month: ${countOf(monthStats.totalCompleted, 'task')} across ${countOf(monthStats.activeDays, 'active day')}`,
     ``,
     `Growth areas:`,
     ...enabledAreas.map((area) => {
       const count = monthStats.byArea[area.id] || 0;
-      return `  ${area.icon} ${area.name}: ${count} task${count !== 1 ? 's' : ''}`;
+      return `  ${area.icon} ${area.name}: ${countOf(count, 'task')}`;
     }),
     ``,
     `A river cuts through rock not by power, but by persistence.`,
